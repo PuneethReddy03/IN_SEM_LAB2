@@ -32,7 +32,7 @@ spec:
           image: mysql:8.0
           env:
             - name: MYSQL_DATABASE
-              value: ecommerce
+              value: travel
             - name: MYSQL_ROOT_PASSWORD
               value: root
           ports:
@@ -65,12 +65,13 @@ spec:
     spec:
       containers:
         - name: backend
-          image: srithar1234/ecommerce-backend1:v1
+          image: puneethreddy03/travel-backend1:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           env:
             - name: SPRING_DATASOURCE_URL
-              value: jdbc:mysql://mysql:3306/ecommerce
+              value: jdbc:mysql://mysql:3306/travel
             - name: SPRING_DATASOURCE_USERNAME
               value: root
             - name: SPRING_DATASOURCE_PASSWORD
@@ -98,9 +99,10 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: srithar1234/ecommerce-frontend1:v1
+          image: puneethreddy03/travel-frontend1:latest
+          imagePullPolicy: Always
           ports:
-            - containerPort: 8080
+            - containerPort: 8082  # React/Tomcat frontend port
           env:
             - name: REACT_APP_BACKEND_URL
               value: http://backend:8080
@@ -148,6 +150,6 @@ spec:
   selector:
     app: frontend
   ports:
-    - port: 8080
-      targetPort: 8080
+    - port: 8082
+      targetPort: 8082
       nodePort: 30082
